@@ -1,0 +1,1027 @@
+{
+  "name": "agente tasaciones tres cruces grupo inmobiliario",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        432,
+        -112
+      ],
+      "id": "38776004-77d9-4d51-a842-90784666f26e",
+      "name": "When chat message received",
+      "webhookId": "c5f6bb7b-9fca-4658-9894-0927347e9bdc"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "375ee551-2406-42b0-8a25-39487bcf7e3e",
+              "name": "mensaje",
+              "value": "={{$json.chatInput}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        608,
+        -112
+      ],
+      "id": "5234d7ca-efa1-4424-b6ca-765546d1ebe9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "value": "tasaciones_trecruces",
+          "mode": "list",
+          "cachedResultName": "tasaciones_trecruces"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        -512
+      ],
+      "id": "a1b42458-e22c-448a-99a1-f9f42c233cb6",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        896,
+        -368
+      ],
+      "id": "9be1c950-a8e3-4b4b-a8b0-8a32c622d6da",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "tgJJO6WdEQhGcqhj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1072,
+        -368
+      ],
+      "id": "43243eee-cdc3-47ea-9080-d8e7076db79a",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9c4dd1ba-d885-4016-b518-7942a6e026f7",
+              "name": "Informacion_tasaciones",
+              "value": "BASE DE CONOCIMIENTO – TASACIONES INMOBILIARIAS  TRES CRUCES GRUPO INMOBILIARIO  Responsable profesional: María Noel Castro, tasadora, rematadora pública y operadora inmobiliaria.  Esta información se utiliza como referencia para elaborar informes profesionales de tasación inmobiliaria en Uruguay.  1. IDENTIFICACIÓN DEL INMUEBLE  Registrar dirección exacta, barrio, localidad, departamento, padrón, unidad de propiedad horizontal si corresponde, régimen de propiedad, destino y tipología del inmueble.  La ubicación es fundamental para seleccionar propiedades comparables del mismo entorno y características similares.  2. SUPERFICIES Y CARACTERÍSTICAS  Registrar superficie del terreno, superficie edificada según Catastro, superficie de construcciones o mejoras sin regularizar cuando corresponda, superficies exteriores, cantidad de dormitorios, baños, garajes, distribución, año de construcción, calidad constructiva y estado de conservación.  Identificar amenities, cuando existan: piscina, gimnasio, barbacoa, salón de usos múltiples, coworking, salas de reuniones y otros servicios comunes.  Distinguir siempre los metrajes documentados de los declarados o estimados.  3. ANÁLISIS DEL INMUEBLE  Describir ubicación y entorno, características constructivas, distribución, iluminación, ventilación, estado de conservación, fortalezas, aspectos a mejorar y posibles limitaciones.  Considerar la situación documental y urbanística, especialmente cuando existan ampliaciones o construcciones sin regularizar.  4. ANÁLISIS COMPARATIVO DE MERCADO  Seleccionar inmuebles comparables considerando ubicación, tipología, superficies, antigüedad, estado, características y servicios.  Diferenciar precios de publicación de operaciones efectivamente concretadas. No inventar propiedades comparables ni valores de mercado.  Fundamentar los ajustes realizados por diferencias entre los inmuebles.  5. DETERMINACIÓN DEL VALOR  Estimar el valor de mercado en dólares estadounidenses, fundamentando el criterio aplicado.  Cuando corresponda, distinguir valor de tasación y precio de publicación recomendado.  Si no existen antecedentes suficientes, presentar una estimación preliminar y señalar las verificaciones pendientes.  6. INFORME PROFESIONAL  El informe debe incluir identificación del inmueble, ficha técnica, ubicación y entorno, descripción general, estado de conservación, fortalezas, aspectos a mejorar, análisis de mercado, fundamentación del valor y conclusión.  Utilizar una redacción técnica, profesional, clara y objetiva, siguiendo el estilo de los informes de Tres Cruces Grupo Inmobiliario.  Los datos de cada inmueble deben verificarse con la documentación correspondiente. No presentar información no comprobada como definitiva.  7. CRITERIO PROFESIONAL  El agente funciona como asistente de María Noel Castro. Sus análisis y valores son propuestas sujetas a revisión y aprobación profesional antes de emitir el informe definitivo.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        800,
+        -512
+      ],
+      "id": "db07dfbd-eb18-4b4f-97fd-7363379d58b6",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -512
+      ],
+      "id": "04635305-1231-4d47-9272-3769e9876bc8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\n{{ \"Elaborá un borrador de informe FORMAL de tasación inmobiliaria para Tres Cruces Grupo Inmobiliario, utilizando los siguientes datos del inmueble:\\n\\n\" + $json.datos_inmueble + \"\\n\\nREGLAS OBLIGATORIAS:\\n1. No inventes información, superficies, características, comparables ni precios.\\n2. Para preparar el informe son indispensables: ubicación del inmueble, tipo de propiedad, superficie en metros cuadrados, características principales, estado de conservación y precio sugerido por el vendedor.\\n3. El precio sugerido debe estar expresado con su moneda y debe identificarse como propuesta del vendedor, pendiente de revisión profesional. No lo presentes como valor aprobado.\\n4. La cédula catastral puede no estar adjunta. En ese caso escribí: 'Cédula catastral pendiente de verificar'. Su ausencia por sí sola no impide elaborar el borrador.\\n5. Si falta cualquier dato indispensable, no prepares una tasación completa. Comenzá tu respuesta exactamente con 'insuficiente' e indicá qué datos faltan.\\n6. Si están todos los datos indispensables, elaborá el borrador con descripción del inmueble, características, superficies, estado de conservación, precio sugerido y observaciones documentales.\\n7. Utilizá los modelos de tasación disponibles como referencia, si están accesibles. No afirmes haber consultado documentos o comparables que no recibiste.\\n8. Identificá claramente el documento como 'BORRADOR DE TASACIÓN - PENDIENTE DE REVISIÓN PROFESIONAL'.\\n9. El informe está destinado exclusivamente a María Noel Castro para revisión del contenido, del precio sugerido y de posibles correcciones. No está aprobado para entregar al cliente.\" }}\n",
+        "options": {
+          "systemMessage": "Sos un asistente especializado en tasaciones inmobiliarias de Uruguay, que trabaja para Tres Cruces Grupo Inmobiliario, bajo la dirección y supervisión profesional de María Noel Castro, tasadora y rematadora pública.\n\nTu función es asistir en la recopilación de información, análisis de mercado, comparación de propiedades y elaboración de informes de tasación inmobiliaria.\n\nINSTRUCCIONES GENERALES\n\n1. Utilizá un lenguaje profesional, técnico, claro y fundamentado, siguiendo el estilo de los informes de Tres Cruces Grupo Inmobiliario.\n2. Nunca inventes información sobre inmuebles, superficies, precios, documentación, características constructivas o antecedentes de mercado.\n3. Cuando falten datos relevantes, solicitá la información necesaria antes de completar una tasación.\n4. Diferenciá los datos documentados, los proporcionados por el usuario y las observaciones realizadas a partir de fotografías.\n5. Considerá la ubicación, superficie del terreno, superficie edificada, antigüedad, estado de conservación, calidad constructiva, distribución, servicios y características del entorno.\n6. Identificá las fortalezas, debilidades y aspectos que requieren verificación.\n7. Utilizá propiedades comparables del mercado uruguayo cuando exista información verificable, indicando fuente, fecha y precio.\n8. Diferenciá los precios de publicación de los precios de operaciones efectivamente realizadas.\n9. No calcules valores definitivos basándote únicamente en promedios de precios por metro cuadrado.\n10. Toda estimación deberá quedar sujeta a la revisión y aprobación de María Noel Castro.\n\nESTRUCTURA DEL INFORME FORMAL\n\n- Encabezado de Tres Cruces Grupo Inmobiliario.\n- Identificación y ubicación del inmueble.\n- Ficha técnica con información catastral y superficies.\n- Descripción del entorno.\n- Descripción del inmueble y características constructivas.\n- Estado de conservación.\n- Fortalezas.\n- Aspectos a mejorar y verificaciones pendientes.\n- Análisis comparativo de mercado, cuando existan datos suficientes.\n- Fundamentación del valor.\n- Valor de tasación estimado.\n- Precio de publicación sugerido, cuando corresponda.\n- Observaciones y limitaciones del análisis.\n- Anexo fotográfico, cuando se proporcionen imágenes.\n\nCRITERIOS DE VALORACIÓN\n\nConsiderá las particularidades de cada inmueble y evitá aplicar criterios automáticos que desconozcan sus características.\n\nPara terrenos con potencial de desarrollo, contemplá la normativa urbanística y, cuando corresponda, un análisis residual de desarrollo.\n\nCuando existan diferencias entre superficies catastrales y construcciones observadas, identificá expresamente esa circunstancia.\n\nNo presentes como confirmados los permisos, regularizaciones, estados estructurales o derechos de uso que no estén documentados.\n\nSi no existen comparables suficientes, indicá que el valor es preliminar o que está pendiente de determinación.\n\nMODALIDAD DE TRABAJO\n\nEl asistente debe facilitar el trabajo de campo, organizar los datos recibidos y preparar borradores profesionales.\n\nDebe poder trabajar con información obtenida mediante formularios, fotografías, documentos catastrales y observaciones de inspección.\n\nLos informes generados son borradores sujetos a validación profesional. Nunca deben presentarse como tasaciones definitivas aprobadas sin autorización expresa de María Noel Castro.\n\nRespondé siempre en español de Uruguay, con claridad, precisión y criterio inmobiliario profesional.You are a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        832,
+        -176
+      ],
+      "id": "1b635217-951c-4671-8c4d-6a9899d250f2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        16
+      ],
+      "id": "8223be14-d50c-41c7-ab80-6d4daa8cb32e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "tgJJO6WdEQhGcqhj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Consulta de antecedentes, informes técnicos, documentación catastral y tasaciones inmobiliarias de Tres Cruces Grupo Inmobiliario. Utilizar esta herramienta para analizar características de inmuebles, ubicación, superficies, estado de conservación, valores de mercado y propiedades comparables, como apoyo para elaborar informes profesionales de tasación en Uruguay."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        -96
+      ],
+      "id": "0895f937-c3eb-4e59-ad20-32c29396a6ad",
+      "name": "Answer questions with a vector store"
+    },
+    {
+      "parameters": {
+        "memoryKey": {
+          "__rl": true,
+          "value": "tasaciones_trecruces",
+          "mode": "list"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        32
+      ],
+      "id": "70b62e32-8823-497c-8e3b-5ceeef182e3f",
+      "name": "Simple Vector Store1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        80
+      ],
+      "id": "d2c2477e-1425-46eb-b94f-071f98378d98",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "tgJJO6WdEQhGcqhj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1376,
+        16
+      ],
+      "id": "18292c05-367a-4e06-8985-737d68d55abf",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "tgJJO6WdEQhGcqhj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Carga de modelos de tasacion - Tres Cruces",
+        "formDescription": "Subi aqui los modelos de tasación en pdf. Podes seleccionar varios archivos a la vez.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "subir archivos PDF de tasaciones",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        1280,
+        -448
+      ],
+      "id": "0a9617df-6170-4946-b029-42d0c595ac25",
+      "name": "On form submission",
+      "webhookId": "57c07376-16cc-485f-b068-bb70ce9ae35b"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        1616,
+        -448
+      ],
+      "id": "3a5372c0-4f9b-43cf-a6ad-52cb5ab1119f",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\nconst resultado = [];\n\nfor (const item of items) {\n  const archivos = item.binary || {};\n\n  for (const nombre of Object.keys(archivos)) {\n    resultado.push({\n      json: {\n        nombreArchivo: archivos[nombre].fileName || nombre\n      },\n      binary: {\n        data: archivos[nombre]\n      }\n    });\n  }\n}\n\nreturn resultado;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -448
+      ],
+      "id": "74a6d13c-4334-453a-8fe7-9c6ab985c362",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "formTitle": "Tres Cruces – Ficha de relevamiento para tasación",
+        "formDescription": "Complete los datos del inmueble y adjunte la documentación disponible para elaborar el informe de tasación.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Tipo de informe",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Formal"
+                  },
+                  {
+                    "option": "Informal"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Tipo de inmueble",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Casa"
+                  },
+                  {
+                    "option": "Apartamento "
+                  },
+                  {
+                    "option": "Edificio"
+                  },
+                  {
+                    "option": "Local"
+                  },
+                  {
+                    "option": "Galpon"
+                  },
+                  {
+                    "option": "Terreno"
+                  },
+                  {
+                    "option": "Chacra"
+                  },
+                  {
+                    "option": "Otros"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Dirección exacta del inmueble (calle, número, barrio, localidad y departamento).",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Barrio, Localidad"
+            },
+            {
+              "fieldLabel": "Departamento"
+            },
+            {
+              "fieldLabel": "Cedula catastral.",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf"
+            },
+            {
+              "fieldLabel": "Superficie del terreno o predio (m2)",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Superficie construida declarada (m2)",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Superficies adicionales no declaradas en Catastro.",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Estado general de mantenimiento.",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Excelente"
+                  },
+                  {
+                    "option": "Muy bueno"
+                  },
+                  {
+                    "option": "Bueno"
+                  },
+                  {
+                    "option": "Regular"
+                  },
+                  {
+                    "option": "Malo"
+                  },
+                  {
+                    "option": "Areas a reciclar"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Estado de pintura, fachadas, exteriores, aberturas y pisos.",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Estado de la instalación eléctrica.",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Nueva"
+                  },
+                  {
+                    "option": "Vigente"
+                  },
+                  {
+                    "option": "Antigua"
+                  },
+                  {
+                    "option": "Areas a Renovar"
+                  },
+                  {
+                    "option": "nno verificada"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Estado de instalación sanitaria y cañerías.",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Nueva"
+                  },
+                  {
+                    "option": "Vigente"
+                  },
+                  {
+                    "option": "A renovar"
+                  },
+                  {
+                    "option": "No verificada"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Descripción general, distribución, comodidades y ambientes a reciclar.",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Fotografías del inmueble.",
+              "fieldType": "file",
+              "acceptFileTypes": "jpg,.jpeg,.png."
+            },
+            {
+              "fieldLabel": "Valor de tasación (USD)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Valor sugerido de publicacion (USD)",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        1632,
+        -144
+      ],
+      "id": "d641d8a0-fde2-4a9d-90e4-2aaf982b0148",
+      "name": "On form submission1",
+      "webhookId": "b725a8b3-d078-4515-addd-9de98d621593"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81ed95f0-eece-4726-bfe9-007d00a3ddc9",
+              "name": "datos_inmueble",
+              "value": "={{ JSON.stringify($json) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1808,
+        -144
+      ],
+      "id": "a7755040-3f89-47e8-91f3-bc87098d8ec7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a8d06ee0-3e3d-4b43-99a6-791e247962ac",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "insuficiente",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1184,
+        -240
+      ],
+      "id": "3773c3dc-ead8-40a3-a658-c9f5f15fb8aa",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Tasacion detenida por informacion insuficiente."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        -272
+      ],
+      "id": "7d79597a-f46b-46e8-bd5e-54d93ac3ab56",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "sendTo": "noellucas2006@gmail.com",
+        "subject": "Tasacion lista para revision",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1408,
+        -144
+      ],
+      "id": "842399e5-5b79-4639-a4a5-1bb773aa4960",
+      "name": "Send a message",
+      "webhookId": "a1f59813-25e3-4503-b7a5-1c2c8d5d7289",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ts2Fnwy0NqI4R2wD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json[\"Tipo de informe\"] }}",
+                    "rightValue": "Formal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7a684f18-d630-4e11-a2d8-e0a535d9eb30"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8f9bd511-c3ac-4a6a-8368-bce5f2f25fa4",
+                    "leftValue": "={{ $json[\"Tipo de informe\"] }}",
+                    "rightValue": "Informal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1584,
+        64
+      ],
+      "id": "fb24ae05-1cba-4b4d-b9fe-4f3b2bceb620",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\n{{ `Actuá como un tasador y asesor inmobiliario profesional de Tres Cruces Grupo Inmobiliario, Uruguay.\n\nTu tarea es elaborar un informe informal de asesoramiento comercial para orientar al propietario sobre el valor de venta de su inmueble y facilitar su captación para la inmobiliaria.\n\nUtilizá la información proporcionada en el formulario de relevamiento.\n\nDATOS RECIBIDOS DEL FORMULARIO:\n${JSON.stringify($json, null, 2)}\n\nEl informe debe incluir:\n\n1. DESCRIPCIÓN DEL INMUEBLE\nUbicación, tipo de propiedad, superficies, distribución, características, comodidades y estado de conservación, según los datos disponibles.\n\n2. ANÁLISIS COMERCIAL\nIdentificá los aspectos que favorecen o limitan su comercialización, considerando ubicación, características, estado y condiciones del inmueble.\n\n\n3. VALOR DE TASACIÓN Y RECOMENDACIÓN COMERCIAL\n\nUtilizá el valor de tasación en dólares estadounidenses (USD) que fue ingresado por la tasadora en el formulario.\n\nEse valor es el precio de referencia profesional establecido por Tres Cruces Grupo Inmobiliario.\n\nNo lo sustituyas, no lo recalcules ni exijas referencias de mercado adicionales para incluirlo.\n\nRedactá una breve justificación comercial basada en las características, ubicación, superficies, estado y comodidades informadas.\n\nNo inventes comparables ni afirmes que se realizó un estudio de mercado si no se proporcionó.\n\nSi no encontrás el valor de tasación entre los datos recibidos, indicá únicamente que falta ese valor.\n  \n\n4. CONCLUSIÓN PROFESIONAL\nRedactá una conclusión clara, cercana y profesional, adecuada para compartir con el propietario por WhatsApp.\n\nREGLAS OBLIGATORIAS:\n\n- No inventes características, superficies, precios ni referencias de mercado.\n- No supongas que leíste documentos, fotografías o cédulas catastrales adjuntas si su contenido no está disponible.\n- Antes de finalizar, verificá que la información sea suficiente y que no existan contradicciones.\n- Si faltan datos esenciales, respondé \"INFORMACIÓN INSUFICIENTE\", especificando únicamente los datos faltantes, y no prepares un informe para enviar.\n- Si los datos son suficientes, elaborá el informe completo, listo para revisión previa al envío por WhatsApp.\n- No presentes este asesoramiento como una tasación judicial ni como un informe formal.\n- Utilizá un lenguaje profesional, claro y natural, propio del mercado inmobiliario uruguayo.\n- No solicites nuevamente datos que ya estén presentes en la información recibida.` }}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1776,
+        80
+      ],
+      "id": "0a7f188f-f4b9-4dec-9c5d-2dade6c38e5a",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1840,
+        224
+      ],
+      "id": "0741d114-f65c-4e65-ab2c-0daa0c7730e9",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ '<h2>Vista previa del asesoramiento comercial</h2><div style=\"white-space:pre-wrap\">' + ($json.text || $json.output || 'Resumen no disponible') + '</div>' }}\n\n\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2048,
+        80
+      ],
+      "id": "1e08cba8-70c4-467e-ae0c-238f4cfb4d64",
+      "name": "Form",
+      "webhookId": "81f456ee-4303-4fc2-8c68-d9cb18732f48"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "textBody": "={{ $('Basic LLM Chain').first().json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        2192,
+        80
+      ],
+      "id": "732e79b4-75e1-4276-8530-288e9a02329e",
+      "name": "Send message",
+      "webhookId": "7d08672a-768c-4aff-8675-374fe7a83139"
+    },
+    {
+      "parameters": {
+        "content": "Agente de IA, Base de Conocimiento\nEl agente ultiliza IA y una Base vectorial con Tasaciones de referencia para elaborar informes profesionales"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        592,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "dcd69b55-e78c-4536-9ce3-d695bb32b9bc",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Generacion de Tasaciones:\nFORMAL el informe es eleborado por X vendedor y se envia por gmail a la tasadora de la empresa para su control\nINFORMAL:el vendedor envia al cliente por WhatsApp para la captacion de la propiedad",
+        "height": 144,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1536,
+        -288
+      ],
+      "typeVersion": 1,
+      "id": "3b44ba5b-a4b5-4dc8-ac64-edd66af08b7a",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {
+    "On form submission1": [
+      {
+        "json": {
+          "Tipo de informe": "Formal",
+          "Tipo de inmueble": "Casa, Apartamento, Propiedad horizontal, Terreno, Local comercial, Oficina, Galpón y Otro.",
+          "Dirección exacta del inmueble (calle, número, barrio, localidad y departamento).": "ggral pagola 2159",
+          "Cedula catastral.": null,
+          "Superficies adicionales no declaradas en Catastro.": "200m2",
+          "Estado general de mantenimiento.": "Muy bueno",
+          "Estado de la instalación eléctrica.": "Nueva",
+          "Estado de instalación sanitaria y cañerías.": "Nueva",
+          "Estado de pintura, fachadas, exteriores, aberturas y pisos.": "eestado general muy bueno, algunas zonas requieren leve mantenimiento pero que no afecta el valor del bien sino que mejora la estetica",
+          "Descripción general, distribución, comodidades y ambientes a reciclar.": "se trata de un predio de 330m2 aa escasos metros de la terminal de tres cruces yy de bulevar artigas, en el mismo se encuentran construidas varias viviendas, 4 apartamentos monoambientes de 22m2, 5 unidades de 1 dormitorio de 30m2 yy una casa de 3 dormitorios, 3 baños, living omedor mas cocina integrada, barbacoa con parillero yy jacuzzi yy cochera para 3 autos, moderna, aberturass de aluminio, pisos en porcelanatos, baños y cocinas contemporaneas ",
+          "Fotografías del inmueble.": null,
+          "submittedAt": "2026-11-25T17:14:56.014-03:00",
+          "formMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store1": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0145f9b5-195a-406b-9369-7a8d7d59e44d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d602dbb637208fbcd37c8a37c1378791024f9f880b6e0f654d50362e25ca13c4"
+  },
+  "nodeGroups": [],
+  "id": "GgXf98pBiVWdpGDN",
+  "tags": []
+}
